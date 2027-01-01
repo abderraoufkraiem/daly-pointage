@@ -33,6 +33,12 @@ Dans Android Studio : Build > Build Bundle(s) / APK(s) > Build APK(s). L'APK deb
 - Les jours sans pointage ne sont pas comptabilisés dans le cumul mensuel. Les cumuls sont isolés par mois civil. Une journée en cours est calculée à l'heure courante.
 - Pour une journée traversant minuit, l'heure de fin est interprétée comme le lendemain si elle est antérieure ou égale à l'heure de début.
 
+## Utilisateurs et administration
+- Au premier lancement, l'application demande de créer le compte **administrateur**. Les pointages déjà présents sur l'appareil lui sont attribués.
+- L'administrateur dispose du menu **Utilisateurs** : création (nom d'utilisateur + mot de passe), modification (nom, rôle, mot de passe), blocage / réactivation de l'accès et suppression (avec les pointages de l'utilisateur). Il reste toujours au moins un administrateur actif.
+- Chaque utilisateur a ses propres pointages et paramètres ; la sauvegarde JSON et la synchronisation Supabase ne concernent que l'utilisateur connecté.
+- Les mots de passe sont hachés (PBKDF2-SHA-256, sel aléatoire) et stockés localement (IndexedDB / SQLite). Il s'agit d'un contrôle d'accès local à l'appareil : une personne ayant un accès technique au navigateur ou au téléphone peut lire la base locale.
+
 ## Synchronisation Supabase
 1. Créer un projet Supabase et activer Auth (par exemple e-mail/mot de passe).
 2. Exécuter `supabase-schema.sql` dans SQL Editor.
